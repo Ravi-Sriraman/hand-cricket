@@ -1,11 +1,26 @@
 package ai.ravi.hand.cricket;
 
-public interface Player {
-    void addRuns(int runs);
+public abstract class Player {
 
-    int score();
+    private int totalRuns;
 
-    int getTotalRuns();
+    private final String name;
 
-    String getName();
+    public Player(String name) {
+        this.name = name;
+    }
+
+    public void addRuns(int runs){
+        totalRuns += runs;
+    }
+
+    abstract int score();
+
+    public int getTotalRuns() {
+        return totalRuns;
+    }
+
+    String getName(){
+        return name;
+    }
 }

@@ -2,21 +2,12 @@ package ai.ravi.hand.cricket;
 
 import java.security.SecureRandom;
 
-public class BasicPlayer implements Player {
-
-    private final String name;
-
-    private int runsScored= 0;
+public class BasicPlayer extends Player {
 
     private final SecureRandom random = new SecureRandom();
 
     public BasicPlayer(String name) {
-        this.name = name;
-    }
-
-    @Override
-    public void addRuns(int runs) {
-        runsScored += runs;
+        super(name);
     }
 
     @Override
@@ -24,19 +15,14 @@ public class BasicPlayer implements Player {
         return random.nextInt(0, 7);
     }
 
-    public int getTotalRuns() {
-        return runsScored;
-    }
 
     @Override
     public String toString() {
         return "BasicPlayer{" +
-                "name='" + name + '\'' +
-                ", runsScored=" + runsScored +
+                "name='" + super.getName() + '\'' +
+                ", runsScored=" + super.getTotalRuns() +
                 '}';
     }
 
-    public String getName() {
-        return this.name;
-    }
+
 }

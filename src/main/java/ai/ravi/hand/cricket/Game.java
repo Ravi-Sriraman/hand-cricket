@@ -17,7 +17,6 @@ public class Game {
     }
 
     public Player play() {
-        Player winner;
         int outs = 0;
         while (outs < 2) {
             int batterRuns = batter.score();
